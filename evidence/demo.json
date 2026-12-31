@@ -1,0 +1,63 @@
+{
+  "innerM2": 5.09375,
+  "outerM2": 13.0625,
+  "visited": 2013,
+  "probes": [
+    {
+      "x": 32,
+      "y": 64,
+      "possible": [
+        338,
+        342
+      ],
+      "full": [
+        338,
+        342
+      ],
+      "possibleRatio": [
+        338,
+        1,
+        342,
+        1
+      ],
+      "fullRatio": [
+        338,
+        1,
+        342,
+        1
+      ]
+    },
+    {
+      "x": 64,
+      "y": 64,
+      "possible": null,
+      "full": null,
+      "possibleRatio": null,
+      "fullRatio": null
+    },
+    {
+      "x": 96,
+      "y": 64,
+      "possible": [
+        338,
+        342
+      ],
+      "full": [
+        338,
+        342
+      ],
+      "possibleRatio": [
+        338,
+        1,
+        342,
+        1
+      ],
+      "fullRatio": [
+        338,
+        1,
+        342,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f2b">
+<title>Callgrove · Acoustic field map</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:,">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><svg aria-hidden="true" width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="21" cy="21" r="3" fill="currentColor"/><path d="M14 14a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14M8 8a18.4 18.4 0 0 0 0 26m26 0a18.4 18.4 0 0 0 0-26"/><path d="M21 3v8m0 20v8"/></svg>Callgrove</div>
+  <div class="group"><button id="method" data-cn="原理">How it works</button><button id="lang" lang="zh-CN">简中</button></div>
+</div></header>
+<main class="wrap">
+  <div class="intro row">
+    <div><h1 data-cn="声源可能在哪里？">Where did the call start?</h1>
+    <p id="caption"></p></div>
+    <label class="example"><span data-cn="示例" class="sr">Example</span>
+      <select id="example">
+        <option value="demo" data-cn="双区域">Twin regions</option>
+        <option value="field" data-cn="苔藓蛙 · 实测">Moss frog · field</option>
+        <option value="grove" data-cn="林中定位">Forest array</option>
+        <option value="fault" data-cn="异常时间戳">Suspect timestamp</option>
+        <option value="blocked" data-cn="矛盾记录">Conflicting picks</option>
+        <option value="custom" disabled data-cn="自定义记录">Custom records</option>
+      </select>
+    </label>
+  </div>
+  <div class="columns">
+    <div class="left">
+      <section class="chart" aria-labelledby="titleMap">
+        <div class="row topbar">
+          <h2 id="titleMap" data-cn="声源区域">Source area</h2>
+          <label><span class="sr" data-cn="保留的录音器">Recorders to include</span><select id="scenario"></select></label>
+        </div>
+        <div class="metrics">
+          <div><span data-cn="面积下界 · m²">Lower · m²</span><b id="inner"></b></div>
+          <div><span data-cn="面积上界 · m²">Upper · m²</span><b id="outer"></b></div>
+          <div><span data-cn="已检查方格">Boxes tested</span><b id="visited"></b></div>
+        </div>
+        <div id="plot">
+          <canvas id="map" tabindex="0" role="img" aria-describedby="mapHint point result"></canvas>
+        </div>
+        <div class="legend group">
+          <span><i class="inside"></i><span data-cn="确认可行">Confirmed</span></span>
+          <span><i class="maybe"></i><span data-cn="仍待判定">Unresolved</span></span>
+          <span><i class="sensor"></i><span data-cn="录音器">Recorder</span></span>
+          <span id="scale"></span>
+        </div>
+        <div class="group" id="bands" hidden></div>
+        <div class="row tools">
+          <div class="group">
+            <button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+            <button id="fit" data-cn="放大区域">Fit area</button>
+            <button id="home" data-cn="全图">Full map</button>
+          </div>
+          <span id="status" role="status"></span>
+        </div>
+        <p id="limited" hidden data-cn="已达计算上限。部分区域停留在较粗的分辨率。">Box limit reached. Some regions remain coarse.</p>
+      </section>
+      <section class="card probe" aria-labelledby="pointTitle">
+        <div class="row">
+          <h2 id="pointTitle" data-cn="单点检验">Point check</h2>
+          <button id="witness" data-cn="定位到可行点">Find a witness</button>
+        </div>
+        <div aria-live="polite"><b id="point"></b><p id="result"></p></div>
+        <p class="hint" id="mapHint" data-cn="点击地图或用方向键移动十字线。按住 Shift 跨 10 格。以十字线为中心缩放。原点在全图左下方，坐标单位为米。虚线框用于提示较小区域。">Tap the map or use arrow keys to move the crosshair. Hold Shift for ten steps. Zoom around the crosshair. Metres from the full map’s lower left. Dashed boxes highlight small regions.</p>
+      </section>
+    </div>
+    <div class="right">
+      <section class="card">
+        <div class="row"><h2 data-cn="录音阵列">Recorder array</h2><button id="reset" data-cn="重置">Reset</button></div>
+        <form id="params">
+          <p id="case" class="hint"></p>
+          <table>
+            <caption class="sr" data-cn="各录音器到达时间范围">Arrival windows for each recorder</caption>
+            <thead><tr>
+              <th scope="col" data-cn="位置 · m">Site · m</th>
+              <th scope="col" data-cn="最早 · μs">Early · μs</th>
+              <th scope="col" data-cn="最晚 · μs">Late · μs</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="hint" data-cn="所有到达时间均相对同一参考时刻。点“编辑 JSON”可改变坐标及阵列规模。">All arrivals use one time reference. Edit JSON to move, add or remove recorders.</p>
+          <div class="fields">
+            <label><span data-cn="最低 m/s">Min m/s</span><input id="low" type="number" min="300" max="380" required></label>
+            <label><span data-cn="最高 m/s">Max m/s</span><input id="high" type="number" min="300" max="380" required></label>
+            <label><span data-cn="细分深度">Depth</span><input id="depth" type="number" min="4" max="10" required></label>
+          </div>
+          <label class="check"><input type="checkbox" id="drop"><span data-cn="允许剔除一台录音器">Allow one recorder to be omitted</span></label>
+          <p class="hint" data-cn="保留至少三台。深度为 4–10，深度越大，未决区域通常越小。">Keep at least three. Depth ranges from 4 to 10. Deeper subdivision can narrow the bounds.</p>
+          <button id="solve" class="accent" data-cn="重新计算">Recalculate</button>
+          <p id="dirty" hidden role="status" data-cn="有未应用的修改，当前地图仍显示上次结果。">Pending edits. The map still shows the last calculation.</p>
+          <p id="error" hidden role="alert"></p>
+        </form>
+      </section>
+      <section class="card">
+        <h2 data-cn="输入与导出">Data files</h2>
+        <div class="exports">
+          <button id="edit" data-cn="编辑 JSON">Edit JSON</button>
+          <label class="upload"><span data-cn="导入">Import</span><input type="file" id="import" accept="application/json,.json"></label>
+          <button id="json" data-cn="报告 JSON">Report JSON</button>
+          <button id="csv" data-cn="方格 CSV">Tiles CSV</button>
+        </div>
+        <p id="notice" role="alert" hidden></p>
+        <p class="hint" data-cn="导入时在浏览器内重算。刷新前请保存。导出包含全部坐标及允许的情景。">Imports are recalculated in this tab. Save before refreshing. Exports include all coordinates and allowed scenarios.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="row wrap"><span data-cn="二维模型 · 直达声 · 同步录音">Planar model · Direct sound · Synchronised recorders</span><a href="./LICENSE" download="LICENSE.txt" data-cn="MIT 许可">MIT License</a></footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-cn="从时间差到候选区域">From timing to territory</h2>
+  <p data-cn="假设所有录音器位于同一平面且时钟同步，接收到同一次鸣叫的直达声。每个位置都要找到一个共同的发声时刻和一个共同的声速，使各到达时刻落在相应区间内。">Assume synchronised recorders on a plane hear the same direct call. At any candidate position, one emission time and one sound speed must fit all retained arrival windows.</p>
+  <p data-cn="绿色方格内每一点都可行。橙色方格可能有解，计入面积上界。缩小后方格可能合并为同一像素。请放大或使用单点检验。单点可行不代表其所在的整个方格可行。面积界针对当前选择的情景，不代表概率。">Every point in a green tile works. Orange tiles may contain solutions and count towards the area upper bound. At low zoom, tiles can share pixels. Zoom in or check a point. A point can fit even when its tile is unresolved. These are geometric bounds for your scenario, not probabilities.</p>
+  <p data-cn="允许剔除时，并集包含全部或剔除任一台后可行的位置。按情景逐一查看，避免把可能的解释当成故障诊断。单点检验只列出一种可能的解释。">If omissions are enabled, the union covers keeping all recorders or leaving out any one. Compare scenarios individually. A match does not identify a faulty recorder. Point checks show one explanation at a time.</p>
+  <p data-cn="同步误差、回声、风或高差可能使模型失效。实测示例取自 ascr 的 lightfooti 第 30 行。其他示例均由人工构造，不含音频。">Clock offsets, reflections, wind or elevation can invalidate this model. The field example uses ascr lightfooti row 30. Other presets are constructed. No raw audio is included.</p>
+  <form method="dialog"><button class="accent" data-cn="关闭">Close</button></form>
+</dialog>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <h2 id="editorTitle" data-cn="编辑阵列">Edit array</h2>
+  <p data-cn="side 为正方形边长（8–256 米），depth 为 4–10，speed 为声速上下限（300–380 米/秒），drop 为 0 或 1。">Use side for the square width in metres (8–256), depth 4–10, speed in m/s (300–380) and drop 0 or 1.</p>
+  <p data-cn="stations 每行是 [x 厘米, y 厘米, 最早微秒, 最晚微秒]，时间范围 ±1000000。限 3–12 行，剔除后至少保留 3 行。全部使用整数。">Each stations row is [x cm, y cm, early µs, late µs]. Time limits are ±1000000. Use 3–12 rows with at least 3 retained. Use integers throughout.</p>
+  <label for="source" data-cn="输入 JSON">Input JSON</label>
+  <textarea id="source" rows="14" spellcheck="false"></textarea>
+  <p id="invalid" role="alert" hidden></p>
+  <div class="group"><button id="apply" class="accent" data-cn="计算">Calculate</button><button id="cancel" data-cn="取消">Cancel</button></div>
+</dialog>
+</body>
+</html>

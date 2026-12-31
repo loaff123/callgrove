@@ -1,0 +1,41 @@
+{
+  "input_sha256": "8138964a16e02578a53c02b93a1e3c8512df0628f47ecc0788be280bd5f939f4",
+  "events": 225,
+  "selected": 85,
+  "first_six_station_row": 30,
+  "trials": [
+    {
+      "half_width_us": 100,
+      "excluded": 15,
+      "unresolved": 15,
+      "certified": 55,
+      "limited": 0,
+      "sample_m2": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "half_width_us": 500,
+      "excluded": 8,
+      "unresolved": 0,
+      "certified": 77,
+      "limited": 0,
+      "sample_m2": [
+        0.173828125,
+        0.4384765625
+      ]
+    },
+    {
+      "half_width_us": 2000,
+      "excluded": 5,
+      "unresolved": 0,
+      "certified": 80,
+      "limited": 1,
+      "sample_m2": [
+        14.9853515625,
+        18.5517578125
+      ]
+    }
+  ]
+}

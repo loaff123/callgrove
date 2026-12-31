@@ -1,0 +1,16 @@
+{
+  "certified_probes": 1165,
+  "compatible": 1165,
+  "corrupted_picks": 60,
+  "equalities": 1,
+  "excluded_checks": 21999,
+  "inner_checks": 163,
+  "negative_controls": 3,
+  "planted": 121,
+  "points": 3961,
+  "refined_cells": 123904,
+  "seed": 638257,
+  "seeded_designs": 120,
+  "uncertain_checks": 2956,
+  "witnesses": 15
+}

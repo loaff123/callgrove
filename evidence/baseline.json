@@ -1,0 +1,151 @@
+{
+  "seed": 360194,
+  "designs": 200,
+  "budget": 1024,
+  "smaller": 200,
+  "equal": 0,
+  "wider": 0,
+  "adaptiveGap": 1970497,
+  "fixedGap": 7394304,
+  "points": 20000,
+  "independent": 1192,
+  "sharedExcluded": 520,
+  "sharedCertified": 672,
+  "uncertain": 0,
+  "firstRejected": {
+    "d": {
+      "side": 96,
+      "depth": 10,
+      "speed": [
+        320,
+        360
+      ],
+      "stations": [
+        [
+          6552,
+          402,
+          268290,
+          268691
+        ],
+        [
+          1748,
+          5925,
+          132682,
+          133083
+        ],
+        [
+          3668,
+          3566,
+          171826,
+          172227
+        ],
+        [
+          5240,
+          848,
+          250018,
+          250419
+        ],
+        [
+          2354,
+          5924,
+          121470,
+          121871
+        ]
+      ],
+      "drop": 0
+    },
+    "x": 522,
+    "y": 1017
+  },
+  "counterexample": {
+    "side": 96,
+    "depth": 10,
+    "speed": [
+      320,
+      360
+    ],
+    "drop": 0,
+    "stations": [
+      [
+        0,
+        0,
+        0,
+        23000
+      ],
+      [
+        600,
+        0,
+        0,
+        23000
+      ],
+      [
+        0,
+        600,
+        0,
+        23000
+      ]
+    ]
+  },
+  "presets": {
+    "demo": {
+      "adaptive": {
+        "visited": 1021,
+        "inner": 152,
+        "outer": 1220
+      },
+      "fixed": {
+        "visited": 1024,
+        "inner": 0,
+        "outer": 30720
+      }
+    },
+    "field": {
+      "adaptive": {
+        "visited": 1021,
+        "inner": 128,
+        "outer": 525
+      },
+      "fixed": {
+        "visited": 1024,
+        "inner": 0,
+        "outer": 26624
+      }
+    },
+    "grove": {
+      "adaptive": {
+        "visited": 185,
+        "inner": 128,
+        "outer": 292
+      },
+      "fixed": {
+        "visited": 1024,
+        "inner": 0,
+        "outer": 3072
+      }
+    },
+    "fault": {
+      "adaptive": {
+        "visited": 277,
+        "inner": 184,
+        "outer": 388
+      },
+      "fixed": {
+        "visited": 1024,
+        "inner": 0,
+        "outer": 5120
+      }
+    },
+    "cluster": {
+      "adaptive": {
+        "visited": 1021,
+        "inner": 466944,
+        "outer": 1048576
+      },
+      "fixed": {
+        "visited": 1024,
+        "inner": 800768,
+        "outer": 1048576
+      }
+    }
+  }
+}
