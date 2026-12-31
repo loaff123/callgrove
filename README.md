@@ -1,5 +1,7 @@
 # Callgrove
 
+[Explore the acoustic map · 打开声源地图](https://loaff123.github.io/callgrove/)
+
 Three recorders hear one call. A source at (32, 64) metres fits the arrivals. So does one **64 metres away**, at (96, 64). A source halfway between them is impossible. Try **Twin regions** and zoom into each cluster to check the two explanations.
 
 Callgrove maps where a sound could have started given arrival windows on synchronised recorders. The emission time and sound speed are unknown. Each candidate position must admit a **single** speed and emission time for the whole array. The map gives lower and upper bounds on compatible area, with an option to omit any one pick.
